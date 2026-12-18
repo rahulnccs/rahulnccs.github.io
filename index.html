@@ -919,6 +919,9 @@
             <li class="header-nav-item">
               <a href="#mentorship-and-teaching" class="header-nav-link" data-nav="mentorship-and-teaching">Mentorship and Teaching</a>
             </li>
+            <li class="header-nav-item">
+              <a href="#resources" class="header-nav-link" data-nav="resources">Resources</a>
+            </li>
           </ul>
         </nav>
 
@@ -1565,6 +1568,63 @@
       </section>
     </div>
 
+    <!-- ======================================================================
+         VIEW 6: RESOURCES & OPEN-SOURCE TOOLS (/resources)
+         ====================================================================== -->
+    <div id="view-resources" class="page-view">
+      <section class="content-section">
+        <div class="fe-content-container">
+          <div class="section-heading-block">
+            <h2>Resources &amp; Open-Source Tools</h2>
+            <p class="section-subheading">Interactive statistical guides, reproducible Slurm HPC metagenomics pipelines, and public analysis notebooks</p>
+          </div>
+
+          <div class="cv-card-grid" style="margin-bottom: 3rem;">
+            <!-- Resource 1: Microbiome Stats Handbook -->
+            <div class="cv-surface-card">
+              <span class="cv-meta">Interactive Handbook • Biostatistics &amp; R</span>
+              <h3>Microbiome &amp; Metagenomics Statistics Handbook</h3>
+              <p style="margin-bottom: 1rem;">
+                An open-source, interactive field guide combining plain-English intuition, live browser simulations, and ready-to-run R code. <strong>Chapter 1</strong> covers <strong>Compositional Data (TSS vs. CLR bloom simulator)</strong>, <strong>Longitudinal Mixed Models (<code>LMM</code>, <code>GLMM</code>, <code>MaAsLin 3</code>)</strong>, and <strong>Microbial Network Inference (<code>SPIEC-EASI</code> sparse inverse covariance &amp; residuals)</strong>.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                <a class="btn-outline-dark" href="https://rahulnccs.github.io/microbiome-stats-handbook/" target="_blank" rel="noopener">Open Interactive Handbook ↗</a>
+                <a class="btn-outline-dark" href="https://rahulnccs.github.io/microbiome-stats-handbook/01-compositionality-lmm-networks.html" target="_blank" rel="noopener">Chapter 1: CLR &amp; SPIEC-EASI ↗</a>
+                <a class="btn-outline-dark" href="https://github.com/rahulnccs/microbiome-stats-handbook" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              </div>
+            </div>
+
+            <!-- Resource 2: Shotgun Metagenomics HPC Pipelines -->
+            <div class="cv-surface-card">
+              <span class="cv-meta">Reproducible HPC Workflows • Slurm &amp; Conda</span>
+              <h3>Shotgun Metagenomics HPC Pipelines (Read-Based &amp; MAGs)</h3>
+              <p style="margin-bottom: 1rem;">
+                Two independent, modular Slurm HPC workflows with automatic sample discovery, per-step resource sizing, Conda environment recipes, and targeted failed-sample retries: <strong>Pipeline A (Read-Based)</strong> (<code>fastp</code> &rarr; <code>BMTagger</code> &rarr; <code>MicrobeCensus</code> + <code>MetaPhlAn 4</code> + <code>HUMAnN 4</code> &rarr; KO aggregation) and <strong>Pipeline B (Assembly &amp; MAGs)</strong> (<code>MEGAHIT</code>/<code>metaSPAdes</code> &rarr; <code>Bowtie2</code> + <code>MetaBAT2</code> &rarr; <code>CheckM2</code> MIMAG QC &rarr; <code>dRep</code> + <code>GTDB-Tk</code> + <code>CoverM</code>).
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                <a class="btn-outline-dark" href="https://rahulnccs.github.io/shotgun-metagenomics-pipeline/" target="_blank" rel="noopener">Interactive Pipeline Explorer ↗</a>
+                <a class="btn-outline-dark" href="https://rahulnccs.github.io/shotgun-metagenomics-pipeline/how-assembly-works.html" target="_blank" rel="noopener">Visual Guide: Reads to MAGs ↗</a>
+                <a class="btn-outline-dark" href="https://github.com/rahulnccs/shotgun-metagenomics-pipeline" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              </div>
+            </div>
+
+            <!-- Resource 3: Public Code & RPubs -->
+            <div class="cv-surface-card">
+              <span class="cv-meta">Open Science • Reproducible Manuscripts</span>
+              <h3>Published Analysis Repositories &amp; R Notebooks</h3>
+              <p style="margin-bottom: 1rem;">
+                Complete R Markdown notebooks and analysis scripts accompanying peer-reviewed publications in <em>ISME Communications</em>, <em>npj Biofilms and Microbiomes</em>, and <em>FEMS Microbiology Ecology</em>—covering longitudinal community assembly, <code>SourceTracker</code>, boom-to-bust dynamics, and multi-cohort harmonization.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                <a class="btn-outline-dark" href="https://github.com/rahulnccs" target="_blank" rel="noopener">GitHub Profile ↗</a>
+                <a class="btn-outline-dark" href="https://rpubs.com/MicroRB" target="_blank" rel="noopener">RPubs Notebooks ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- ========================================================================
@@ -1579,6 +1639,7 @@
         <div class="footer-links">
           <a href="mailto:rahul.bodkhe@ucsf.edu">rahul.bodkhe@ucsf.edu</a>
           <a href="https://scholar.google.com/citations?user=gTgv6osAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://github.com/rahulnccs" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </div>
@@ -1673,6 +1734,7 @@
         'academic-profiles': document.getElementById('view-academic-profiles'),
         'research-interests': document.getElementById('view-research-interests'),
         'mentorship-and-teaching': document.getElementById('view-mentorship-and-teaching'),
+        'resources': document.getElementById('view-resources'),
         'contact': document.getElementById('view-contact')
       };
 
@@ -1682,6 +1744,7 @@
         'academic-profiles': 'Academic Profiles — Rahul Bodkhe, PhD',
         'research-interests': 'Research Interests — Rahul Bodkhe, PhD',
         'mentorship-and-teaching': 'Mentorship and Teaching — Rahul Bodkhe, PhD',
+        'resources': 'Resources & Open-Source Tools — Rahul Bodkhe, PhD',
         'contact': 'Contact — Rahul Bodkhe, PhD'
       };
 
