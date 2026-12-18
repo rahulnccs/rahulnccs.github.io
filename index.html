@@ -351,153 +351,80 @@
       fill: currentColor;
     }
 
-    /* Fluid Engine 24-column Hero Grid */
+    /* 3-Column Featured Real Journal Covers Hero Layout */
     .fe-hero-grid {
       position: relative;
       z-index: 4;
       max-width: var(--sqs-site-max-width);
       margin: 0 auto;
       padding: 0 var(--sqs-site-gutter);
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hero-covers-row {
       display: grid;
-      grid-template-columns: repeat(24, minmax(0, 1fr));
-      column-gap: 11px;
-      row-gap: 11px;
-      align-items: center;
-    }
-
-    .fe-hero-card-left {
-      grid-column: 4 / 12;
-      grid-row: 1 / 11;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .fe-hero-card-right {
-      grid-column: 15 / 23;
-      grid-row: 1 / 11;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      justify-items: center;
+      align-items: stretch;
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .fe-hero-button-slot {
-      grid-column: 19 / 25;
-      grid-row: 11 / 13;
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      margin-top: 0.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
     }
 
-    /* Journal Issue / Cover Highlight Cards (matching the two screenshot blocks in reference) */
+    /* Real Journal Cover Highlight Cards */
     .journal-cover-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       width: 100%;
-      max-width: 370px;
-      aspect-ratio: 3 / 3.95;
-      border-radius: 3px;
-      padding: 1.55rem 1.5rem 1.35rem;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
       text-decoration: none;
       color: #ffffff;
       position: relative;
       overflow: hidden;
+      background-color: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.2);
       transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
     }
 
     .journal-cover-card:hover {
-      transform: translateY(-5px) scale(1.012);
+      transform: translateY(-6px) scale(1.015);
       box-shadow: 0 28px 58px rgba(0, 0, 0, 0.48);
       opacity: 1;
     }
 
-    /* Card 1: npj Biofilms and Microbiomes (Nature Portfolio style) */
-    .journal-cover-npj {
-      background: linear-gradient(155deg, #0d2238 0%, #133b5c 48%, #1d5f7a 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* Card 2: FEMS Microbiology Ecology / Oxford Academic & Arthritis Pharmacomicrobiomics */
-    .journal-cover-fems {
-      background: linear-gradient(155deg, #1d242b 0%, #243b35 50%, #2e5a44 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .journal-cover-top {
-      position: relative;
-      z-index: 2;
-    }
-
-    .journal-publisher-tag {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      padding-bottom: 0.45rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .journal-masthead {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      margin-bottom: 0.3rem;
-    }
-
-    .journal-masthead span.npj-prefix {
-      font-family: var(--heading-font);
-      font-weight: 700;
-      font-size: 0.9em;
-      color: #e63946;
-      background: #ffffff;
-      padding: 0.02rem 0.36rem;
-      border-radius: 2px;
-      margin-right: 0.3rem;
-      vertical-align: baseline;
-    }
-
-    .journal-issue-meta {
-      font-size: 0.73rem;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.8);
-      letter-spacing: 0.03em;
-    }
-
-    .journal-cover-art {
-      position: relative;
-      z-index: 2;
-      my: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.6rem 0;
-    }
-
-    .journal-cover-art svg {
+    .journal-cover-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-height: 155px;
-      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1;
     }
 
     .journal-cover-bottom {
       position: relative;
       z-index: 2;
-      background: rgba(10, 16, 24, 0.58);
+      background: linear-gradient(180deg, rgba(10, 14, 20, 0.72) 0%, rgba(10, 14, 20, 0.94) 100%);
       backdrop-filter: blur(8px);
-      border-top: 2px solid rgba(255, 255, 255, 0.3);
-      padding: 0.75rem 0.85rem;
-      border-radius: 2px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.28);
+      padding: 0.85rem 0.95rem;
     }
 
     .journal-paper-badge {
@@ -506,7 +433,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      padding: 0.12rem 0.48rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 2px;
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
@@ -514,18 +441,18 @@
     }
 
     .journal-paper-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       line-height: 1.35;
       color: #ffffff;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.28rem;
     }
 
     .journal-paper-authors {
       font-size: 0.7rem;
       font-weight: 300;
       line-height: 1.3;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.86);
     }
 
     /* Primary Button in Hero (matching "Boolean Logic Statistics Tool" button style) */
@@ -882,16 +809,12 @@
        RESPONSIVE BREAKPOINTS (Mobile <= 767px)
        ========================================================================== */
     @media (max-width: 900px) {
-      .fe-hero-grid {
+      .hero-covers-row {
         grid-template-columns: 1fr;
         gap: 1.75rem;
       }
 
-      .fe-hero-card-left,
-      .fe-hero-card-right,
       .fe-hero-button-slot {
-        grid-column: 1 / -1;
-        grid-row: auto;
         justify-content: center;
       }
 
@@ -1020,124 +943,51 @@
         </div>
 
         <div class="fe-hero-grid">
-          <!-- Left Featured Journal Card (grid-area: 1/5/11/12) -->
-          <div class="fe-hero-card-left">
-            <a class="journal-cover-card journal-cover-npj" href="https://doi.org/10.1038/s41522-026-00975-z" target="_blank" rel="noopener">
-              <div class="journal-cover-top">
-                <div class="journal-publisher-tag">
-                  <span>Nature Portfolio</span>
-                  <span>Vol. 12 • Art. 106 • 2026</span>
-                </div>
-                <div class="journal-masthead">
-                  <span class="npj-prefix">npj</span>Biofilms and Microbiomes
-                </div>
-                <div class="journal-issue-meta">Host–Microbiome Ecology &amp; Niche Construction</div>
-              </div>
-
-              <!-- Scientific Graphic Illustration: C. elegans shaping microbial community -->
-              <div class="journal-cover-art" aria-hidden="true">
-                <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <radialGradient id="wormGlow" cx="50%" cy="50%" r="55%">
-                      <stop offset="0%" stop-color="#64dfdf" stop-opacity="0.45"/>
-                      <stop offset="100%" stop-color="#133b5c" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="wormBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#e0fbfc"/>
-                      <stop offset="50%" stop-color="#80ffdb"/>
-                      <stop offset="100%" stop-color="#48bfe3"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="140" cy="75" r="68" fill="url(#wormGlow)"/>
-                  <circle cx="140" cy="75" r="56" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 4"/>
-                  <!-- Diverse microbial rods & cocci converging -->
-                  <g opacity="0.85">
-                    <rect x="46" y="34" width="16" height="6" rx="3" transform="rotate(-25 46 34)" fill="#ffb703"/>
-                    <rect x="210" y="42" width="18" height="6" rx="3" transform="rotate(30 210 42)" fill="#fb8500"/>
-                    <rect x="65" y="108" width="17" height="6" rx="3" transform="rotate(18 65 108)" fill="#8ecae6"/>
-                    <rect x="195" y="112" width="16" height="6" rx="3" transform="rotate(-22 195 112)" fill="#90be6d"/>
-                    <circle cx="88" cy="40" r="4.5" fill="#f94144"/>
-                    <circle cx="192" cy="36" r="4" fill="#90be6d"/>
-                    <circle cx="115" cy="118" r="4" fill="#ffb703"/>
-                    <circle cx="172" cy="105" r="4.5" fill="#4cc9f0"/>
-                    <circle cx="58" cy="74" r="3.5" fill="#f8961e"/>
-                    <circle cx="222" cy="80" r="4" fill="#48bfe3"/>
-                  </g>
-                  <!-- Sinusoidal C. elegans silhouette -->
-                  <path d="M 48 92 C 78 40, 118 40, 142 75 C 166 110, 204 110, 232 56"
-                        fill="none" stroke="url(#wormBody)" stroke-width="11" stroke-linecap="round"/>
-                  <path d="M 48 92 C 78 40, 118 40, 142 75 C 166 110, 204 110, 232 56"
-                        fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-                </svg>
-              </div>
-
+          <div class="hero-covers-row">
+            <!-- Card 1: npj Biofilms and Microbiomes (2026) -->
+            <a class="journal-cover-card" href="https://doi.org/10.1038/s41522-026-00975-z" target="_blank" rel="noopener">
+              <img class="journal-cover-img" src="images/cover_npj.jpg" alt="npj Biofilms and Microbiomes journal cover" />
               <div class="journal-cover-bottom">
-                <span class="journal-paper-badge">Co-Corresponding Author</span>
+                <span class="journal-paper-badge">Co-Corresponding • 2026</span>
                 <div class="journal-paper-title">
                   <em>Caenorhabditis elegans</em> populations shape their microbial environment
                 </div>
                 <div class="journal-paper-authors">
-                  <strong>Bodkhe, R.*</strong>, Sankaran, K. &amp; Shapira, M.* (2026)
+                  <strong>Bodkhe, R.*</strong>, Sankaran, K. &amp; Shapira, M.* • <em>npj Biofilms Microbiomes</em>
                 </div>
               </div>
             </a>
-          </div>
 
-          <!-- Right Featured Journal Card (grid-area: 1/17/11/23) -->
-          <div class="fe-hero-card-right">
-            <a class="journal-cover-card journal-cover-fems" href="https://doi.org/10.1093/femsec/fiae149" target="_blank" rel="noopener">
-              <div class="journal-cover-top">
-                <div class="journal-publisher-tag">
-                  <span>Oxford Academic</span>
-                  <span>Vol. 100 • Issue 12 • 2024</span>
-                </div>
-                <div class="journal-masthead">
-                  FEMS Microbiology Ecology
-                </div>
-                <div class="journal-issue-meta">Intergenerational Microbiome Continuity</div>
-              </div>
-
-              <!-- Scientific Graphic Illustration: Dauer developmental arrest & microbiome continuity -->
-              <div class="journal-cover-art" aria-hidden="true">
-                <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <radialGradient id="femsGlow" cx="50%" cy="50%" r="55%">
-                      <stop offset="0%" stop-color="#a3b18a" stop-opacity="0.45"/>
-                      <stop offset="100%" stop-color="#243b35" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <circle cx="140" cy="75" r="66" fill="url(#femsGlow)"/>
-                  <!-- Generation cycle rings -->
-                  <ellipse cx="102" cy="75" rx="44" ry="44" fill="none" stroke="#a3b18a" stroke-width="2.2"/>
-                  <ellipse cx="178" cy="75" rx="44" ry="44" fill="none" stroke="#dad7cd" stroke-width="2" stroke-dasharray="5 4"/>
-                  <!-- Left ring: colonized adult state -->
-                  <circle cx="88" cy="62" r="4.5" fill="#e9c46a"/>
-                  <circle cx="108" cy="56" r="4" fill="#f4a261"/>
-                  <circle cx="96" cy="84" r="4.5" fill="#2a9d8f"/>
-                  <circle cx="114" cy="88" r="3.8" fill="#e76f51"/>
-                  <rect x="76" y="72" width="13" height="5" rx="2.5" fill="#8ab17d"/>
-                  <!-- Transition barrier (dauer bottleneck) -->
-                  <line x1="140" y1="30" x2="140" y2="120" stroke="#e76f51" stroke-width="2" stroke-dasharray="3 3"/>
-                  <!-- Right ring: dauer state cleared of bacteria -->
-                  <path d="M 160 85 Q 178 52 198 78" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-                  <text x="102" y="134" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Poppins, sans-serif">Gen N (Colonized)</text>
-                  <text x="180" y="134" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Poppins, sans-serif">Dauer Bottleneck</text>
-                </svg>
-              </div>
-
+            <!-- Card 2: ISME Communications (2026) -->
+            <a class="journal-cover-card" href="https://doi.org/10.1093/ismeco/ycag331" target="_blank" rel="noopener">
+              <img class="journal-cover-img" src="images/cover_isme.jpg" alt="ISME Communications journal cover" />
               <div class="journal-cover-bottom">
-                <span class="journal-paper-badge">Co-Corresponding Author</span>
+                <span class="journal-paper-badge">Co-Corresponding • 2026</span>
+                <div class="journal-paper-title">
+                  Environmental microbial extracts for longitudinal studies of gut microbiome assembly and maintenance
+                </div>
+                <div class="journal-paper-authors">
+                  <strong>Bodkhe, R.*</strong>, Choi, R. &amp; Shapira, M.* • <em>ISME Communications</em>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 3: FEMS Microbiology Ecology (2024) -->
+            <a class="journal-cover-card" href="https://doi.org/10.1093/femsec/fiae149" target="_blank" rel="noopener">
+              <img class="journal-cover-img" src="images/cover_fems.jpg" alt="FEMS Microbiology Ecology journal cover" />
+              <div class="journal-cover-bottom">
+                <span class="journal-paper-badge">Co-Corresponding • 2024</span>
                 <div class="journal-paper-title">
                   Emergence of dauer larvae in <em>C. elegans</em> disrupts continuity of host-microbiome interactions
                 </div>
                 <div class="journal-paper-authors">
-                  <strong>Bodkhe, R.*</strong>, Trang, K., Hammond, S., Jung, D. K. &amp; Shapira, M.* (2024)
+                  <strong>Bodkhe, R.*</strong>, Trang, K., Hammond, S., Jung, D. K. &amp; Shapira, M.* • <em>FEMS Microbiol Ecol</em>
                 </div>
               </div>
             </a>
           </div>
 
-          <!-- Hero Bottom-Right Button Slot (grid-area: 12/22/14/26) -->
+          <!-- Hero Bottom-Right Button Slot -->
           <div class="fe-hero-button-slot">
             <a class="sqs-primary-hero-btn" href="https://scholar.google.com/citations?user=gTgv6osAAAAJ&hl=en" target="_blank" rel="noopener">
               Google Scholar Profile
@@ -1188,16 +1038,16 @@
               </li>
 
               <!-- 2 -->
-              <li data-tags="first autoimmune">
+              <li data-tags="first celegans">
                 <p>
-                  <strong>Bodkhe, R.</strong>; Blank, R. B.; Trepka, K. R.; Orellana, D. A.; Scher, J. U.; Turnbaugh, P. J.; Nayak, R. R.* Multi-cohort Analysis Reveals Microbiome Signatures Associated with Drug Response in New-Onset Rheumatoid Arthritis. <strong>2026</strong>. <em>bioRxiv</em>, 2026.03.30.715090. <a class="pub-doi-link" href="https://doi.org/10.64898/2026.03.30.715090" target="_blank" rel="noopener">10.64898/2026.03.30.715090</a>. <strong>Under revision at <em>Arthritis &amp; Rheumatology</em>.</strong>
+                  <strong>Bodkhe, R.*</strong>; Choi, R.; Shapira, M.* Environmental microbial extracts for longitudinal studies of gut microbiome assembly and maintenance. <strong>2026</strong>. <em>ISME Communications</em>, 6(1), ycag331. <a class="pub-doi-link" href="https://doi.org/10.1093/ismeco/ycag331" target="_blank" rel="noopener">10.1093/ismeco/ycag331</a>. <strong>Co-corresponding author.</strong>
                 </p>
               </li>
 
               <!-- 3 -->
-              <li data-tags="first celegans">
+              <li data-tags="first autoimmune">
                 <p>
-                  <strong>Bodkhe, R.*</strong>; Choi, R.; Shapira, M.* Environmental microbial extracts for longitudinal studies of gut microbiome assembly and maintenance. <strong>2026</strong>. <em>bioRxiv</em>, 2026.06.12.732002. <a class="pub-doi-link" href="https://doi.org/10.64898/2026.06.12.732002" target="_blank" rel="noopener">10.64898/2026.06.12.732002</a>. <strong>Under revision at <em>ISME Communications</em>; Co-corresponding author.</strong>
+                  <strong>Bodkhe, R.</strong>; Blank, R. B.; Trepka, K. R.; Orellana, D. A.; Scher, J. U.; Turnbaugh, P. J.; Nayak, R. R.* Multi-cohort Analysis Reveals Microbiome Signatures Associated with Drug Response in New-Onset Rheumatoid Arthritis. <strong>2026</strong>. <em>bioRxiv</em>, 2026.03.30.715090. <a class="pub-doi-link" href="https://doi.org/10.64898/2026.03.30.715090" target="_blank" rel="noopener">10.64898/2026.03.30.715090</a>. <strong>Under revision at <em>Arthritis &amp; Rheumatology</em>.</strong>
                 </p>
               </li>
 
